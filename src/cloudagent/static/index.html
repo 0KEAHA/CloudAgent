@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="__LOCAL_NONCE__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2315755e'/%3E%3Cpath d='M28 12a11 11 0 1 0 0 16' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<title>CloudAgent · 本地数据工作台</title>
+<style>
+:root{--bg:#f4f5f2;--ink:#182b29;--muted:#63726e;--line:#dce3dd;--green:#15755e;--pale:#e8f1e9;--amber:#92620e}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink)}button,input,textarea{font:inherit}header{background:#142f2b;color:#edf4eb;padding:22px 4vw;display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;letter-spacing:-.5px;font-weight:650}.brand span{font-weight:400;opacity:.6;margin-left:14px;font-size:13px}header .status{font-size:12px;color:#c3d7ce}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a7b1a8;margin-right:8px}.dot.live{background:#9ae2b2}main{max-width:1440px;margin:auto;padding:32px 4vw}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:1.7px;color:var(--green);margin-bottom:10px}h1{font-size:29px;letter-spacing:-.8px;font-weight:600;margin:0 0 8px}p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.pill{display:inline-block;padding:6px 10px;background:var(--pale);border-radius:5px;color:var(--green);font-size:11px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:22px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:20px;box-shadow:0 3px 18px #20362d03}.cardhead{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.cardhead h2{font-size:14px;margin:0;font-weight:600}.sub{font-size:11px;color:var(--muted)}.body{padding:20px 22px}.stats{display:flex;gap:30px;margin-bottom:20px}.stat strong{display:block;font-size:25px;font-weight:550;letter-spacing:-.7px}.stat label{display:block;color:var(--muted);font-size:11px;margin-top:5px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:12px 18px;border-bottom:1px solid #edf0eb}th{color:var(--muted);font-weight:500;font-size:10px;background:#fafbf8}td.number{text-align:right;font-variant-numeric:tabular-nums}th.number{text-align:right}tr:last-child td{border-bottom:0}.paid{color:var(--green)}.cancelled{color:#91968f}.note{padding:13px 20px;background:#fafbf8;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}textarea{width:100%;min-height:106px;border:1px solid var(--line);padding:13px;border-radius:6px;resize:vertical;font-size:13px;line-height:1.8;background:#fcfdfb;color:var(--ink)}textarea:focus{outline:2px solid #c2dbce;border-color:var(--green)}.permission{font-size:11px;color:var(--muted);display:flex;gap:7px;align-items:start;margin:13px 0 18px;line-height:1.6}.permission input{accent-color:var(--green)}.actions{display:flex;gap:9px;align-items:center}button{border:0;background:var(--green);color:white;border-radius:6px;padding:10px 16px;cursor:pointer;font-size:12px}button:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}button.secondary{background:#edf0eb;color:var(--muted)}.small{font-size:10px;color:var(--muted);margin-left:auto}.error{font-size:12px;color:#a5442e;white-space:pre-wrap;margin-top:10px}.empty{padding:28px 20px;text-align:center;color:#849089;font-size:12px}.runhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.mono{font-family:ui-monospace,SFMono-Regular,monospace;font-size:10px;overflow-wrap:anywhere}.events{max-height:295px;overflow:auto}.event{display:grid;grid-template-columns:15px 1fr auto;gap:9px;padding:9px 0;font-size:11px;align-items:start}.event .point{height:7px;width:7px;background:#b7d6c4;border-radius:50%;margin-top:4px}.event .point.errorpoint{background:#d6a164}.event .detail{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}.event time{font:9px ui-monospace,monospace;color:#8a948d}.answer{font-size:12px;line-height:1.8;border-top:1px solid var(--line);padding-top:13px;margin-top:10px}.view{padding:16px 20px;border-bottom:1px solid var(--line)}.view:last-child{border:0}.viewtitle{font-size:12px;font-weight:600;margin-bottom:12px}.barrow{display:grid;grid-template-columns:38px 1fr 80px;gap:12px;align-items:center;margin:9px 0;font-size:11px}.bar{height:7px;border-radius:4px;background:var(--pale)}.bar span{display:block;height:7px;border-radius:4px;background:#45997a}.barvalue{text-align:right;font-variant-numeric:tabular-nums}.download{background:none;color:var(--green);padding:6px 0;font-size:11px}footer{color:#8b958e;font-size:10px;display:flex;justify-content:space-between;padding:12px 0 20px;line-height:1.6}.architecture{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#718178;font-size:11px;padding:16px 20px}.archnode{border:1px solid var(--line);padding:7px 9px;border-radius:5px}.badge{font:9px ui-monospace,monospace;color:var(--amber);background:#fbf2df;padding:4px 7px;border-radius:4px}.receipt{margin-top:13px;padding:12px;background:#f5f8f3;border-radius:6px;font-size:10px;line-height:1.8;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{display:block}.intro .pill{margin-top:10px}main{padding:24px 20px}header{padding:20px}.brand span{display:none}h1{font-size:24px}.stats{gap:25px}footer{display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand">CloudAgent<span>本地数据工作台</span></div><div class="status"><i class="dot" id="connection-dot"></i><span id="connection">正在连接云端</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">LOCAL DATA · HOSTED AGENT</div><h1>数据留在这里，工作交给 Agent。</h1><p>查看订单、计算业务指标，并将分析保存为可核对的本地结果。</p></div><span class="pill">演示项目 / 区域销售</span></div>
+<div class="layout"><section>
+<div class="card"><div class="cardhead"><h2>订单数据</h2><span class="sub">存储于本机</span></div><div class="body stats"><div class="stat"><strong id="row-count">—</strong><label>订单记录</label></div><div class="stat"><strong id="revision">—</strong><label>项目版本</label></div><div class="stat"><strong id="view-count">—</strong><label>已保存视图</label></div></div><div style="overflow:auto"><table><thead><tr><th>订单</th><th>地区</th><th class="number">金额 / 元</th><th class="number">退款 / 元</th><th>状态</th></tr></thead><tbody id="orders"></tbody></table></div><div class="note">云端只接收允许的结构与聚合结果，订单明细不随任务上传。</div></div>
+<div class="card"><div class="cardhead"><h2>已保存分析</h2><span class="sub">来自真实提交回执</span></div><div id="views"><div class="empty">发起一次分析后，视图会出现在这里。</div></div></div>
+<div class="card"><div class="architecture"><span class="archnode">云端决策</span><span>→</span><span class="archnode">本地授权</span><span>→</span><span class="archnode">执行与回执</span><span>→</span><span class="archnode">结果核对</span></div></div>
+</section><aside>
+<div class="card"><div class="cardhead"><h2>连续会话</h2><button class="secondary" id="new-session">新会话</button></div><div class="body"><select id="session-select" aria-label="选择历史会话" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:6px"></select><div id="conversation" style="max-height:290px;overflow:auto;margin-top:14px;font-size:12px;line-height:1.8"></div></div></div>
+<div class="card"><div class="cardhead"><h2>交给 Agent</h2><span class="badge" id="model-mode">协议演示</span></div><div class="body"><textarea id="prompt" aria-label="任务描述">按公司的净收入定义，按地区汇总订单，保存分析视图并导出报告，不上传订单明细。</textarea><label class="permission"><input type="checkbox" id="allow-write" checked><span>允许本次任务保存分析视图和导出报告；不会授予任意文件访问权限。</span></label><div class="actions"><button id="start">开始分析 ↗</button><button class="secondary" id="cancel" disabled>停止任务</button></div><div class="error" id="error"></div><p style="font-size:10px;margin-top:14px" id="fixture-note">当前使用确定性协议演示，不调用大模型，也不会产生可用于 RL 的训练数据。</p></div></div>
+<div class="card"><div class="cardhead"><h2>执行记录</h2><span class="pill" id="run-state">等待任务</span></div><div class="body"><div class="runhead"><span class="mono" id="run-id">尚未创建运行</span><span class="sub" id="call-count"></span></div><div id="events" class="events"><div class="empty">每一步都可以通过事件与操作回执核对。</div></div><div id="answer" class="answer" hidden></div><div class="receipt" id="receipt" hidden></div></div></div>
+</aside></div><footer><span>CloudAgent v0.4 · 云端编排 / 本地执行 / 托管训练复用</span><span id="fault-note">支持断线重连与操作去重；取消不会回滚已提交修改。</span></footer>
+</main>
+<script>
+const token=document.querySelector('meta[name="local-token"]').content;
+const $=s=>document.getElementById(s);let current=null,cursor=0,items=[],busy=false,sessionId=null,sessionVersion=-1,lastSessionRefresh=0,loadingSession=false;
+const fmt=n=>(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const labels={QUEUED:'等待调度',RUNNING:'执行中',WAITING_DEVICE:'等待本地连接',DRAINING:'正在核对结果',NEEDS_RECONCILIATION:'等待回执核对',SEALED:'记录已封存'};
+const eventsLabel={'run.accepted':'云端已接收任务','run.started':'开始运行固定版本','model.requested':'请求下一步决策','model.accepted':'已记录模型响应','operation.proposed':'已持久化操作提案','operation.observed':'收到真实工具结果','run.draining':'停止新操作并核对结果','run.sealed':'运行证据已封存','device.awaiting_receipt':'回执未到达，等待重连核对','device.unavailable':'设备暂时离线','run.cancel_requested':'已请求取消','run.infrastructure_error':'运行异常','run.recovery_pending_operation':'重启后恢复未决操作','run.call_budget':'达到动作预算'};
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+async function api(path,options={}){const r=await fetch(path,{...options,headers:{'X-Local-Token':token,'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(typeof d.error==='string'?d.error:JSON.stringify(d));return d}
+async function project(){const p=await api('/api/project');$('connection').textContent=p.connected?'本地执行器已连接':'本地执行器离线';$('connection-dot').classList.toggle('live',p.connected);$('row-count').textContent=p.orders.length;$('revision').textContent='r'+p.revision;$('view-count').textContent=p.views.length;$('model-mode').textContent=p.model_mode==='fixture'?'协议演示':'模型 API';$('fixture-note').hidden=p.model_mode!=='fixture';$('orders').replaceChildren(...p.orders.map(o=>{const tr=el('tr');for(const [v,c]of[[o.order_id,'mono'],[o.region,''],[fmt(o.amount_cents),'number'],[fmt(o.refund_cents),'number'],[o.status==='paid'?'已支付':'已取消',o.status]])tr.append(el('td',c,v));return tr}));if(p.fault_injected)$('fault-note').textContent='已注入一次提交回执丢失；观察视图数量与重连事件，核对是否重复修改。';if(p.views.length){$('views').replaceChildren(...p.views.map(v=>{const box=el('div','view');box.append(el('div','viewtitle',v.title+' · r'+v.revision));const max=Math.max(1,...v.rows.map(x=>x.value));for(const row of v.rows){const n=el('div','barrow'),bar=el('div','bar'),fill=el('span');fill.style.width=Math.max(0,row.value/max*100)+'%';bar.append(fill);n.append(el('span','',row.dimension),bar,el('span','barvalue',v.query.metric==='order_count'?String(row.value):'¥ '+fmt(row.value)));box.append(n)}const report=p.reports.find(r=>r.content.view.view_id===v.view_id);if(report){const b=el('button','download','下载报告 ↓');b.onclick=async()=>{const r=await fetch('/api/reports/'+report.artifact_id,{headers:{'X-Local-Token':token}});const url=URL.createObjectURL(await r.blob());const a=el('a');a.href=url;a.download='分析报告.json';a.click();URL.revokeObjectURL(url)};box.append(b)}return box}))}}
+async function pollRun(){if(!current)return;const requestedRun=current;const [r,ev]=await Promise.all([api('/api/runs/'+current),api('/api/runs/'+current+'/events?after='+cursor)]);if(current!==requestedRun)return;cursor=ev.cursor;items.push(...ev.events);$('run-state').textContent=labels[r.state]||r.state;$('call-count').textContent=r.call_count+' 次决策';$('cancel').disabled=r.state==='SEALED';$('events').replaceChildren(...items.map(e=>{const box=el('div','event'),content=el('div');content.append(el('div','',eventsLabel[e.kind]||e.kind));let detail=e.data.capability||e.data.termination||e.data.error||e.data.code;if(detail)content.append(el('div','detail',detail));box.append(el('span','point'+(e.data.ok===false?' errorpoint':'')),content,el('time','',new Date(e.timestamp*1000).toLocaleTimeString('zh-CN',{hour12:false})));return box}));$('events').scrollTop=$('events').scrollHeight;if(r.answer){$('answer').hidden=false;$('answer').textContent=r.answer}if(r.receipt){$('receipt').hidden=false;$('receipt').textContent='结束原因：'+r.receipt.termination+'\n版本：'+r.release_name+' · '+r.release_id.slice(0,20)+'…\n采样调用集合：'+(r.receipt.call_set_complete?'完整':'不完整')+'\n'+(r.receipt.raw_trace_candidate?'原始轨迹待训练侧验证':'没有可用于 RL 的原始采样证据');$('receipt').style.whiteSpace='pre-line'}$('start').disabled=r.state!=='SEALED'}
+$('start').onclick=async()=>{$('error').textContent='';$('start').disabled=true;try{const r=await api('/api/runs',{method:'POST',body:JSON.stringify({prompt:$('prompt').value,allow_write:$('allow-write').checked,session_id:sessionId})});sessionId=r.session_id;current=r.run_id;cursor=0;items=[];$('run-id').textContent=current;$('answer').hidden=true;$('receipt').hidden=true;await pollRun()}catch(e){$('error').textContent=e.message;$('start').disabled=false}};
+$('cancel').onclick=async()=>{if(current)try{await api('/api/runs/'+current+'/cancel',{method:'POST'});await pollRun()}catch(e){$('error').textContent=e.message}};
+function renderConversation(session){
+  sessionVersion=session.version;
+  const option=[...$('session-select').options].find(o=>o.value===session.session_id);
+  if(option)option.textContent=session.title+' · '+session.version+' 轮';
+  const nodes=[];
+  for(const turn of session.turns||[]){
+    for(const [who,content]of[['你',turn.prompt],['Agent',turn.answer||'本轮尚未产生最终回答。']]){
+      const box=el('div','');box.style.marginBottom='12px';
+      box.append(el('strong','',who));const text=el('div','',content);text.style.whiteSpace='pre-wrap';box.append(text);nodes.push(box);
+    }
+  }
+  $('conversation').replaceChildren(...(nodes.length?nodes:[el('div','sub','在这个会话中继续提问，重开程序后可以接着工作。')]));
+  $('conversation').scrollTop=$('conversation').scrollHeight;
+}
+async function loadSession(selected=null){
+  $('start').disabled=true;
+  const session=selected?await api('/api/sessions/'+encodeURIComponent(selected)+'/select',{method:'POST'}):await api('/api/sessions/current');
+  sessionId=session.session_id;renderConversation(session);
+  const list=await api('/api/sessions');
+  $('session-select').replaceChildren(...list.sessions.map(item=>{const option=el('option','',item.title+' · '+item.version+' 轮');option.value=item.session_id;return option}));
+  $('session-select').value=sessionId;
+  current=session.active_run_id||session.last_run_id;cursor=0;items=[];
+  $('run-id').textContent=current||'尚未创建运行';$('answer').hidden=true;$('receipt').hidden=true;
+  $('run-state').textContent=current?'正在读取':'等待任务';$('call-count').textContent='';$('cancel').disabled=true;
+  $('events').replaceChildren();$('start').disabled=!!session.active_run_id;
+  if(current)await pollRun();
+}
+async function changeSession(create=false){
+  if(loadingSession)return;loadingSession=true;$('new-session').disabled=true;$('session-select').disabled=true;$('start').disabled=true;
+  try{if(create)await api('/api/sessions',{method:'POST',body:'{}'});await loadSession(create?null:$('session-select').value);$('error').textContent=''}
+  catch(e){$('error').textContent=e.message}
+  finally{loadingSession=false;$('new-session').disabled=false;$('session-select').disabled=false}
+}
+$('new-session').onclick=()=>changeSession(true);
+$('session-select').onchange=()=>changeSession();
+async function refresh(){
+  if(busy||loadingSession)return;busy=true;
+  try{
+    await project();await pollRun();
+    if(!sessionId){await loadSession()}
+    else if(Date.now()-lastSessionRefresh>2000){
+      lastSessionRefresh=Date.now();const requested=sessionId;const state=await api('/api/sessions/'+requested);
+      if(requested===sessionId){
+        if(state.version!==sessionVersion)renderConversation(state);
+        const latest=state.active_run_id||state.last_run_id;
+        if(latest&&latest!==current){current=latest;cursor=0;items=[];$('run-id').textContent=current;await pollRun()}
+        if(state.active_run_id)$('start').disabled=true;
+      }
+    }
+  }catch(e){$('error').textContent=e.message}finally{busy=false}
+}
+async function boot(){try{await loadSession()}catch(e){$('error').textContent=e.message}await refresh();setInterval(refresh,700)}boot();
+</script>
+</body></html>

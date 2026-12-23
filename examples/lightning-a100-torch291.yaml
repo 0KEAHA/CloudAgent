@@ -1,0 +1,63 @@
+# Verified on A100 40GB / Torch 2.9.1+cu128: two real GRPO steps, 2026-12-08.
+# Prepare the matching trainer-client.json with remote devices and port routing.
+schema_version: 1
+dataset: /hy-tmp/cloudagent-training/dataset
+model:
+  path: /hy-tmp/cloudagent-training/models/Qwen3-1.7B
+  model_type: qwen3
+  dtype: bfloat16
+  context_length: 8192
+  chat_template_kwargs: {enable_thinking: false}
+agent:
+  kind: custom
+  protocol: chat
+  command:
+    - /hy-tmp/cloudagent-training/cloud-env/bin/cloudagent
+    - train-episode
+    - --config
+    - /hy-tmp/cloudagent-training/trainer-client.json
+  max_calls: 12
+  max_tokens: 512
+  timeout_seconds: 1200
+  force_first_tool: false
+reward:
+  version: regional-net-progress-v1
+  components:
+    - name: correctness
+      kind: command
+      command: [/hy-tmp/cloudagent-training/cloud-env/bin/cloudagent, evaluate, --partial-credit]
+train:
+  gpu_ids: [0]
+  parallel: {tp: 1, sp: false}
+  groups_per_step: 1
+  num_generations: 4
+  steps: 2
+  tuner: lora
+  lora_rank: 8
+  lora_alpha: 16
+  learning_rate: 0.00002
+  beta: 0.0
+  save_steps: 1
+  attention_backend: unfused
+  vocab_chunk_size: 64
+rollout:
+  gpu_ids: [0]
+  tp: 1
+  concurrency: 2
+  temperature: 1.0
+  memory_utilization: 0.35
+  enforce_eager: true
+  sleep_level: 1
+runtime:
+  root: /hy-tmp/cloudagent-training/runs
+  gpu_sharing: colocate
+  executor: process
+  lightning_url: null
+  env:
+    NVTE_FLASH_ATTN: '0'
+    NVTE_FUSED_ATTN: '0'
+    PYTORCH_ALLOC_CONF: expandable_segments:True
+    TORCHDYNAMO_DISABLE: '1'
+    HF_HUB_OFFLINE: '1'
+    # Qwen3 uses native vLLM support; Swift's newer Qwen3.5 plugin is not needed.
+    VLLM_PLUGINS: ''

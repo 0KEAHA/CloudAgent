@@ -1,0 +1,27 @@
+# Overlay these fields onto YOUR existing, working Lightning Launch config.
+# Replace paths; retain its tested learner/model/GPU topology.
+# This is not a complete GPU training configuration.
+dataset: /absolute/path/to/cloudagent-integration-dataset
+agent:
+  kind: custom
+  protocol: chat
+  command:
+    - /absolute/path/to/CloudAgent/.venv/bin/cloudagent
+    - train-episode
+    - --config
+    - /absolute/path/to/trainer-client.json
+  max_calls: 12
+  max_tokens: 1024
+  timeout_seconds: 600
+  force_first_tool: false
+reward:
+  version: regional-net-v1
+  components:
+    - name: correctness
+      kind: command
+      command:
+        - /absolute/path/to/CloudAgent/.venv/bin/cloudagent
+        - evaluate
+# Resolve trainer-client.json's release alias once before the experiment and
+# replace it with release_<digest>. Do not follow stable across training steps.
+# Group integrity and actual policy-weight synchronization remain trainer-owned.
