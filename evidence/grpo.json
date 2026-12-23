@@ -1,0 +1,181 @@
+{
+  "scope": "2026-12-08 • Qwen3-1.7B • 1 × A100 40GB • LoRA. Generation and input identifiers replaced by local indices.",
+  "timeline": [
+    {
+      "line": 4,
+      "event": "native_weight_sync_completed",
+      "policy_version": "0"
+    },
+    {
+      "line": 50,
+      "event": "rollout_batch",
+      "policy_version": "0",
+      "episodes": 4,
+      "real_segments": 41,
+      "rewards": [
+        1.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "preserved_sampled_tokens": 2903,
+      "nonzero_advantages": 4,
+      "local_sampling_logprob_alignment": {
+        "tokens": 2903,
+        "mean_abs_error": 0.0025377620477229357,
+        "max_abs_error": 1.1148653030395508,
+        "mean_signed_error": -0.0016036037122830749
+      }
+    },
+    {
+      "line": 51,
+      "event": "native_optimizer_step",
+      "step": 1,
+      "successful": true,
+      "grad_norm": 0.3737943172454834,
+      "trainable_parameter_tensors": 224,
+      "changed_parameter_tensors": 112
+    },
+    {
+      "line": 54,
+      "event": "native_weight_sync_completed",
+      "policy_version": "1"
+    },
+    {
+      "line": 105,
+      "event": "rollout_batch",
+      "policy_version": "1",
+      "episodes": 4,
+      "real_segments": 46,
+      "rewards": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "preserved_sampled_tokens": 2729,
+      "nonzero_advantages": 4,
+      "local_sampling_logprob_alignment": {
+        "tokens": 2729,
+        "mean_abs_error": 0.003674837062135339,
+        "max_abs_error": 4.487802505493164,
+        "mean_signed_error": -0.002656963188201189
+      }
+    },
+    {
+      "line": 106,
+      "event": "native_optimizer_step",
+      "step": 2,
+      "successful": true,
+      "grad_norm": 1.6379716396331787,
+      "trainable_parameter_tensors": 224,
+      "changed_parameter_tensors": 224
+    }
+  ],
+  "episodes": [
+    {
+      "version": "1",
+      "device": "training-1",
+      "generation": 1,
+      "input": 1,
+      "calls": 10,
+      "sampled_tokens": 532,
+      "reward": 0.0,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "0",
+      "device": "training-0",
+      "generation": 2,
+      "input": 2,
+      "calls": 12,
+      "sampled_tokens": 786,
+      "reward": 0.5,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "0",
+      "device": "training-1",
+      "generation": 3,
+      "input": 2,
+      "calls": 5,
+      "sampled_tokens": 521,
+      "reward": 1.0,
+      "strict_reward": 1.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "1",
+      "device": "training-0",
+      "generation": 4,
+      "input": 1,
+      "calls": 12,
+      "sampled_tokens": 626,
+      "reward": 0.0,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "1",
+      "device": "training-0",
+      "generation": 5,
+      "input": 1,
+      "calls": 12,
+      "sampled_tokens": 787,
+      "reward": 0.5,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "0",
+      "device": "training-1",
+      "generation": 6,
+      "input": 2,
+      "calls": 12,
+      "sampled_tokens": 789,
+      "reward": 0.5,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "1",
+      "device": "training-1",
+      "generation": 7,
+      "input": 1,
+      "calls": 12,
+      "sampled_tokens": 784,
+      "reward": 0.5,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    },
+    {
+      "version": "0",
+      "device": "training-0",
+      "generation": 8,
+      "input": 2,
+      "calls": 12,
+      "sampled_tokens": 807,
+      "reward": 0.5,
+      "strict_reward": 0.0,
+      "sealed": true,
+      "raw_trace_complete": true,
+      "frozen": true
+    }
+  ]
+}

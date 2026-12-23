@@ -1,0 +1,80 @@
+{
+  "processes": {
+    "schema": "mcp-process-verification/1",
+    "package_version": "0.4.0",
+    "protocol_versions": [
+      "2026-07-28"
+    ],
+    "tools": [
+      "project_describe",
+      "data_aggregate",
+      "change_prepare",
+      "change_commit",
+      "report_export",
+      "data_review",
+      "report_review",
+      "environment_finalize"
+    ],
+    "interactive": {
+      "termination": "completed",
+      "revision": 1,
+      "views": 1,
+      "reports": 1,
+      "lost_commit_response_recovered": true
+    },
+    "training": {
+      "kind": "protocol_demo_not_rl_training",
+      "samples": 4,
+      "concurrency": 2,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "gpu_learning_executed": false,
+    "restart": {
+      "cloud_and_device_processes_restarted": true,
+      "selected_session_preserved": true,
+      "turns": 2,
+      "revision": 2,
+      "termination": "completed"
+    }
+  },
+  "lifecycle": {
+    "before_browser_or_run": {
+      "server/discover": 1,
+      "tools/list": 1
+    },
+    "after_browser_session_restore": {
+      "server/discover": 1,
+      "tools/list": 1
+    },
+    "after_first_run": {
+      "server/discover": 1,
+      "tools/list": 1,
+      "tools/call": 6
+    },
+    "after_second_run": {
+      "server/discover": 1,
+      "tools/list": 1,
+      "tools/call": 12
+    },
+    "after_manual_refresh": {
+      "server/discover": 1,
+      "tools/list": 2,
+      "tools/call": 12
+    },
+    "after_expired_catalog_next_run": {
+      "server/discover": 1,
+      "tools/list": 3,
+      "tools/call": 18
+    },
+    "after_reconnection": {
+      "server/discover": 2,
+      "tools/list": 4,
+      "tools/call": 18
+    }
+  }
+}

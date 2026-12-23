@@ -1,10 +1,16 @@
-# CloudAgent
+# CloudAgent · 云地分离与 Agentic RL 基建
 
-**云端决定下一步，本地设备决定能否执行。** CloudAgent 是一个 Python Agent 运行器，交互任务和训练采样共用同一套策略、工具协议与执行循环。
+**云端编排策略，设备掌握写权限。** 交互和训练共用同一套运行器及 MCP 工具链。以创建区域净收入视图为例，设备提交成功却丢了回执，云端要能恢复任务，不能再写一遍。
 
-以生成区域净收入报告为例，Agent 先查询指标定义，读取项目结构，再请求聚合、创建视图和导出报告。如果视图已经写入，设备却在返回回执前掉线，云端该怎么继续？
+| 工程问题 | 实现与实测 | 核查入口 |
+| --- | --- | --- |
+| **① 云地协同与可靠执行** | 设备主动建立 WebSocket 反向隧道承载标准 MCP。业务修改和回执在同一 SQLite 事务提交。注入提交后断线、事务中进程退出和云端重启，恢复后首个任务只有 **1 个视图，版本只增 1**。 | [本地事务](src/cloudagent/product.py) · [故障测试](tests/test_recovery.py) · [时序图](docs/execution.md) |
+| **② 版本化长期记忆** | 将用户事实与依赖四元组契约的步骤分开保存，任务固定快照，执行前在锁内复核，封存事件驱动幂等发布。周起始日变化时首次写对 **0/3 → 3/3**，直接提供当前文档也为 3/3。 | [契约与快照](src/cloudagent/environment_memory.py) · [执行复核](src/cloudagent/mcp_tools.py) · [四类对照](docs/memory.md) |
+| **③ 生产同构 Agentic RL 基建** | 训练器经采样桥接管推理，隔离设备、冻结业务态独立评分。单卡 A100 上 **2 步 GRPO、8 条轨迹、87 次调用**。策略版本 0 更新同步后，用版本 1 再采样。 | [采样桥](src/cloudagent/bridge.py) · [训练时序核验](src/cloudagent/learner_audit.py) · [实跑记录](docs/training.md) |
 
-[故障演示](#故障演示) · [执行与恢复](docs/execution.md) · [版本化记忆](docs/memory.md) · [GRPO 接入与实验记录](docs/training.md)
+在仓库根目录运行 `uv run --locked python scripts/check_evidence.py`，可核对[记忆实验](evidence/memory.json)与[训练分组和更新时序](evidence/grpo.json)。下方的[故障演示](#故障演示)会实际启动两个本地进程。
+
+## 云端与设备各自负责什么
 
 ```mermaid
 flowchart LR

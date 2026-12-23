@@ -98,7 +98,11 @@ def verify_model(args):
 
 
 def verify_run(args):
+    import sqlite3
+    from contextlib import closing
+
     from cloudagent.evaluation import lightning_reward
+    from cloudagent.learner_audit import verify_sampling, verify_timeline
 
     run = args.run
     report = json.loads((run / "report.json").read_text())
@@ -118,7 +122,11 @@ def verify_run(args):
         if progress["reward"] != item["reward"]:
             raise SystemExit(f"Reward mismatch: {item['episode_id']}")
         receipt = json.loads((workspace / "cloudagent-result.json").read_text())
-        episodes.append({"episode_id": item["episode_id"], "group_id": item["group_id"],
+        uri = (workspace / "sampling.sqlite").resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            replies = [json.loads(row[0]) for row in db.execute("SELECT response FROM samples ORDER BY rowid")]
+        sampled_tokens = verify_sampling(item["calls"], replies)
+        episodes.append({"sampled_tokens": sampled_tokens, "episode_id": item["episode_id"], "group_id": item["group_id"],
                          "task_id": item["task_id"], "task_digest": item["task_digest"],
                          "policy_version": item["policy_version"],
                          "target": receipt["execution_target"], "reward": item["reward"],
@@ -134,10 +142,9 @@ def verify_run(args):
         if len(group) != args.group_size or len(identities) != 1:
             raise SystemExit("Incomplete or mixed GRPO group")
     versions = {x["policy_version"] for x in episodes}
-    synced = {x["policy_version"] for x in audit if x["event"] == "native_weight_sync_completed"}
-    if not versions.issubset(synced) or len(versions) != args.steps:
-        raise SystemExit("Updated policy sampling has not been evidenced")
+    verify_timeline(audit, episodes, args.steps, args.group_size)
     print(json.dumps({"passed": True, "optimizer_steps": len(steps), "episodes": len(episodes),
+                      "matched_sampled_tokens": sum(x["sampled_tokens"] for x in episodes),
                       "model_calls": sum(x["calls"] for x in episodes),
                       "strict_successes": sum(x["strict_reward"] == 1 for x in episodes),
                       "policy_versions": sorted(versions)}, ensure_ascii=False, indent=2))
